@@ -1,49 +1,219 @@
-# Industrial Quality Inspection — React + FastAPI + TensorFlow
+# Self-Learning Machine Learning System for Industrial Quality Inspection
 
-This starter contains a React/Vite frontend and FastAPI/TensorFlow backend.
+## Project Overview
 
-## Add your model
-Copy `quality_model.keras` and `class_names.json` from your existing project into `backend/models/`.
-The JSON should contain the same class order used during training, e.g. `["Defective", "Good", "Unknown"]`.
+The **Self-Learning Machine Learning System for Industrial Quality Inspection** is an AI-powered application designed to automate bottle quality inspection using machine learning and computer vision.
 
-## Check your TensorFlow version
-In the environment where you trained the model, run:
-`python -c "import tensorflow as tf; print(tf.__version__)"`
+The system analyzes uploaded bottle images and classifies products into three categories:
 
-The starter pins TensorFlow 2.18.0 and Python 3.12. Test that your model loads with this version. If not, retrain/export with a compatible version or adjust the runtime/dependency versions together.
+- **Good:** Accepts products that meet quality standards.
+- **Defective:** Rejects products with visible quality defects.
+- **Unknown:** Flags unrecognized or low-confidence images for rejection or further inspection.
 
-## Run locally
-Backend terminal:
+The application provides a dashboard to monitor inspection results, product counts, confidence scores, and inspection history.
+
+## Objectives
+
+- Automate industrial bottle quality inspection.
+- Identify good and defective products using a trained ML model.
+- Reject unknown or uncertain images.
+- Display inspection results through an interactive dashboard.
+- Improve inspection consistency and reduce manual effort.
+
+## Technologies Used
+
+| Component | Technology |
+|---|---|
+| Frontend | React.js |
+| UI | HTML, CSS, JavaScript |
+| Backend | Python, FastAPI |
+| Machine Learning | TensorFlow, Keras |
+| Image Processing | Pillow, NumPy |
+| Deployment | Vercel |
+
+## System Architecture
+
+```text
+        User
+         |
+         v
+   React Frontend
+         |
+         v
+    FastAPI Backend
+         |
+         v
+ TensorFlow ML Model
+         |
+         v
+ Image Classification
+         |
+    +----+----+
+    |    |    |
+   Good Defective Unknown
+    |    |    |
+  Accept Reject Reject
+         |
+         v
+   Dashboard Results
+```
+
+## Project Structure
+
+```text
+industrial-quality-inspection/
+│
+├── backend/
+│   ├── main.py
+│   ├── requirements.txt
+│   ├── .python-version
+│   └── models/
+│       ├── quality_model.keras
+│       └── class_names.json
+│
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── styles.css
+│   ├── index.html
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── vite.config.js
+│   └── vercel.json
+│
+└── README.md
+```
+
+## Key Features
+
+### 1. Automated Quality Inspection
+Upload bottle images and receive machine learning predictions.
+
+### 2. Product Classification
+Classifies inspected images into Good, Defective, and Unknown categories.
+
+### 3. Confidence Score
+Displays the model's prediction confidence for each inspection.
+
+### 4. Smart Rejection
+Rejects defective products and handles unknown or uncertain predictions.
+
+### 5. Inspection Dashboard
+Displays:
+- Total products inspected
+- Good products
+- Defective products
+- Unknown products
+- Good yield percentage
+- Recent inspection history
+
+## Installation and Setup
+
+### Prerequisites
+
+- Python 3.12
+- Node.js and npm
+- Git
+
+### Backend Setup
+
+Navigate to the backend folder:
+
 ```bash
 cd backend
+```
+
+Create a virtual environment:
+
+```bash
 python -m venv .venv
-.venv\Scripts\activate
+```
+
+Activate it on Windows:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```bash
 pip install -r requirements.txt
+```
+
+Start the FastAPI server:
+
+```bash
 uvicorn main:app --reload
 ```
-Backend: http://127.0.0.1:8000 and docs: http://127.0.0.1:8000/docs
 
-Frontend terminal:
+Backend URL:
+
+```text
+http://127.0.0.1:8000
+```
+
+### Frontend Setup
+
+Open another terminal:
+
 ```bash
 cd frontend
+```
+
+Install dependencies:
+
+```bash
 npm install
-copy .env.example .env
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
-Frontend: http://localhost:5173
 
-## Deploy as two Vercel projects from one Git repository
-Push this entire folder to GitHub.
+Open the local URL displayed in your terminal.
 
-Backend project: import the repository in Vercel and set Root Directory to `backend`. Vercel detects FastAPI from `main.py` and `requirements.txt`. Deploy, then test `/health`.
+## Machine Learning Model
 
-Frontend project: import the same repository as a second Vercel project and set Root Directory to `frontend`. Use Vite. Add environment variable `VITE_API_URL=https://YOUR-BACKEND.vercel.app`, then deploy.
+The application uses a trained TensorFlow/Keras model for image classification.
 
-For production, set backend environment variable `ALLOWED_ORIGINS` to your exact frontend URL, e.g. `https://YOUR-FRONTEND.vercel.app`.
+**Model file:** `quality_model.keras`
 
-## Important limits
-- The frontend limits uploads to 4 MB because Vercel Function request bodies are limited to 4.5 MB.
-- TensorFlow can make the Python function bundle large. Vercel's standard Python bundle limit is 500 MB; eligible projects may use Large Functions. If deployment fails on bundle size, host the FastAPI backend on a Python container host and keep the frontend on Vercel.
-- Counts and history are stored in browser localStorage, so they are per browser/device, not shared across users.
-- The Unknown class must be present in training data. Confidence thresholds alone cannot reliably identify all unfamiliar objects.
-- This is a learning prototype; validate with a separate representative test set before any real production use.
+**Class labels:** `class_names.json`
+
+The model predicts the quality category of the uploaded bottle image. A confidence threshold is used to handle uncertain predictions.
+
+Note: Unknown-object rejection depends on the model's training data and classification logic. Confidence thresholds alone cannot guarantee detection of every unfamiliar object.
+
+## Deployment
+
+The project is structured for deployment using Vercel.
+
+- Frontend: React + Vite
+- Backend: FastAPI + TensorFlow
+
+The frontend and backend require separate deployment configurations. The backend must support the TensorFlow runtime and model file size.
+
+## Future Enhancements
+
+- Real-time bottle inspection using a camera.
+- Integration with industrial conveyor systems.
+- Improved defect detection with additional training images.
+- Automated inspection reports.
+- Cloud-based inspection history and analytics.
+- Continuous model improvement using reviewed inspection data.
+
+## Author
+
+**Parveen Sulthana J**
+
+B.E. Computer Science and Engineering
+
+Saveetha Engineering College
+
+## License
+
+This project is developed for academic and educational purposes.
