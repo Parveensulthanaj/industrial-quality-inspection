@@ -1,0 +1,5 @@
+Copy these files from your existing trained project into this folder:
+- quality_model.keras
+- class_names.json
+
+Delete this placeholder after copying your model files.
