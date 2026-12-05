@@ -1,7 +1,6 @@
-
 fastapi
 uvicorn[standard]
 python-multipart
 pillow
-numpy
+numpy<2.2
 tensorflow==2.20.0

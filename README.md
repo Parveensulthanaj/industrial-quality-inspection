@@ -215,5 +215,4 @@ B.E. Computer Science and Engineering
 Saveetha Engineering College
 
 ## License
-
 This project is developed for academic and educational purposes.
